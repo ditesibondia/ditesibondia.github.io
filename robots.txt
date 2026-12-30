@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://xocrinstinct.github.io/sitemap.xml
+Sitemap: https://ditesibondia.github.io/sitemap.xml
