@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacte · Una dita cada dia</title>
+<meta name="description" content="Escriu-nos: faltes, altres versions de les dites, propostes o fotos que calgui retirar.">
+
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://ditesibondia.github.io/contacte/">
+<link rel="alternate" hreflang="ca" href="https://ditesibondia.github.io/contacte/">
+<link rel="alternate" hreflang="x-default" href="https://ditesibondia.github.io/contacte/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="alternate" type="application/rss+xml" title="Una dita cada dia" href="/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Una dita cada dia">
+<meta property="og:title" content="Contacte · Una dita cada dia">
+<meta property="og:description" content="Escriu-nos: faltes, altres versions de les dites, propostes o fotos que calgui retirar.">
+<meta property="og:url" content="https://ditesibondia.github.io/contacte/">
+<meta property="og:locale" content="ca_ES">
+<meta property="og:image" content="https://ditesibondia.github.io/img/en-construccio.jpg"><meta property="og:image:width" content="900"><meta property="og:image:height" content="1124">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f1e6">
+
+</head>
+<body>
+<div class="fulla">
+<header class="capcalera"><a class="masthead" href="/2026/">Les dites</a><span class="enllacos"><a href="/2026/">tot l'any</a> · <a href="/cercar/">cercar</a></span></header>
+<main>
+    <h1 class="cap-dia"><span class="num">&#9993;</span><span class="cap-text"><span class="setmana">contacte</span><span class="mes">vols dir-nos alguna cosa?</span></span></h1>
+    <p class="explicacio">Si hi trobes una falta, si saps una altra versió d'una dita, si vols proposar-ne una o si hi ha una foto que no hi hauria de ser, escriu-nos. Cada missatge queda desat al nostre arxiu i el llegim nosaltres.</p>
+    <form class="form-contacte" id="fc" novalidate>
+      <label for="fc-nom">El teu nom</label>
+      <input id="fc-nom" name="nom" type="text" autocomplete="name">
+      <label for="fc-correu">El teu correu (si vols que et contestem)</label>
+      <input id="fc-correu" name="correu" type="email" autocomplete="email">
+      <label for="fc-missatge">Missatge</label>
+      <textarea id="fc-missatge" name="missatge" rows="6" required></textarea>
+      <button type="submit">Envia el missatge</button>
+      <p class="ajuda" id="fc-avis">El missatge s'obre a GitHub amb el text ja escrit. Per enviar-lo cal tenir un compte de GitHub; si no en tens, digues-nos-ho i t'ho posem més fàcil.</p>
+    </form>
+    <noscript><p class="ajuda">Sense JavaScript el formulari no es pot obrir. Escriu-nos i ja ens ho faràs saber d'una altra manera.</p></noscript>
+  </main>
+<footer><p>Les dites són del repertori popular català. Font: <a href="https://pccd.dites.cat/" rel="noopener">PCCD</a>.</p><p>Tipografies lliures: Fraunces i EB Garamond, <a href="/fonts/OFL-Fraunces.txt">SIL Open Font License</a>.</p><p>24 dites · <a href="/cercar/">cercar</a> · <a href="/sitemap.xml">mapa del web</a></p><p class="peu-contacte"><a href="/contacte/">Vols dir-nos alguna cosa?</a></p></footer>
+</div>
+<script>
+(function () {
+  var f = document.getElementById("fc");
+  if (!f) { return; }
+  f.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var nom = document.getElementById("fc-nom").value.trim();
+    var correu = document.getElementById("fc-correu").value.trim();
+    var missatge = document.getElementById("fc-missatge").value.trim();
+    var avis = document.getElementById("fc-avis");
+    if (!missatge) {
+      avis.textContent = "Escriu el missatge abans d'enviar-lo.";
+      document.getElementById("fc-missatge").focus();
+      return;
+    }
+    var cos = missatge + "\n\n" + (nom ? "— " + nom : "") + (correu ? " (" + correu + ")" : "");
+    var url = "https://github.com/ditesibondia/ditesibondia.github.io/issues/new"
+      + "?title=" + encodeURIComponent("Missatge des del web")
+      + "&body=" + encodeURIComponent(cos);
+    avis.textContent = "S'obre GitHub amb el missatge ja escrit.";
+    window.location.href = url;
+  });
+})();
+</script>
+</body>
+</html>
