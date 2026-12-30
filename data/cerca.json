@@ -9,6 +9,24 @@
   "dt": "30 de desembre de 2026"
  },
  {
+  "d": "2026-12-30",
+  "t": "nit",
+  "q": "El calendari nou treu el vell de casa",
+  "e": "L'any vell se'n va i el nou entra a casa.",
+  "l": "",
+  "u": "/2026-12-30/",
+  "dt": "30 de desembre de 2026"
+ },
+ {
+  "d": "2026-12-29",
+  "t": "mati",
+  "q": "Quan el dia creix, el fred neix",
+  "e": "Passat el solstici els dies s'allarguen, però el fred és quan apreta de debò.",
+  "l": "Fageda d'en Jordà",
+  "u": "/2026-12-29/",
+  "dt": "29 de desembre de 2026"
+ },
+ {
   "d": "2026-12-29",
   "t": "nit",
   "q": "Bona nit, cresol, que la llum s'apaga",
@@ -27,19 +45,28 @@
   "dt": "26 de desembre de 2026"
  },
  {
-  "d": "2026-12-25",
+  "d": "2026-12-26",
   "t": "nit",
-  "q": "Per Nadal, a casa i prop de la brasa",
-  "e": "La dita parla de passar el Nadal a casa, a la vora del foc i amb els nostres.",
+  "q": "Per Sant Esteve, plou o neva",
+  "e": "Per Sant Esteve sol fer mal temps: aigua o neu.",
   "l": "",
-  "u": "/2026-12-25/",
-  "dt": "25 de desembre de 2026"
+  "u": "/2026-12-26/",
+  "dt": "26 de desembre de 2026"
  },
  {
   "d": "2026-12-25",
   "t": "mati",
   "q": "Cada cosa al seu temps; per Nadal, neules",
   "e": "Tot té el seu moment, i per Nadal toca treure les neules a taula.",
+  "l": "",
+  "u": "/2026-12-25/",
+  "dt": "25 de desembre de 2026"
+ },
+ {
+  "d": "2026-12-25",
+  "t": "nit",
+  "q": "Per Nadal, a casa i prop de la brasa",
+  "e": "La dita parla de passar el Nadal a casa, a la vora del foc i amb els nostres.",
   "l": "",
   "u": "/2026-12-25/",
   "dt": "25 de desembre de 2026"
@@ -54,13 +81,13 @@
   "dt": "24 de desembre de 2026"
  },
  {
-  "d": "2026-12-23",
+  "d": "2026-12-24",
   "t": "nit",
-  "q": "La nit porta consell",
-  "e": "Si avui alguna cosa et ronda pel cap, deixa-la reposar. Demà, amb el cap més clar, potser la veuràs d'una altra manera.",
-  "l": "Girona",
-  "u": "/2026-12-23/",
-  "dt": "23 de desembre de 2026"
+  "q": "La nit de Nadal, la més estelada de l'any",
+  "e": "",
+  "l": "",
+  "u": "/2026-12-24/",
+  "dt": "24 de desembre de 2026"
  },
  {
   "d": "2026-12-23",
@@ -68,6 +95,15 @@
   "q": "Pel desembre, gelades i nevades i llargues matinades",
   "e": "Desembre: fred, gelades i alguna nevada, i matins llargs perquè es fa de dia tard. Perfecte per quedar-se un moment més sota la manta i començar el dia amb calma.",
   "l": "Cadaqués",
+  "u": "/2026-12-23/",
+  "dt": "23 de desembre de 2026"
+ },
+ {
+  "d": "2026-12-23",
+  "t": "nit",
+  "q": "La nit porta consell",
+  "e": "Si avui alguna cosa et ronda pel cap, deixa-la reposar. Demà, amb el cap més clar, potser la veuràs d'una altra manera.",
+  "l": "Girona",
   "u": "/2026-12-23/",
   "dt": "23 de desembre de 2026"
  },
@@ -81,13 +117,13 @@
   "dt": "22 de desembre de 2026"
  },
  {
-  "d": "2026-12-21",
+  "d": "2026-12-22",
   "t": "nit",
-  "q": "Per Sant Tomàs, el fred al nas",
-  "e": "El 21 de desembre és Sant Tomàs, el dia més curt de l'any: l'hivern comença de debò i el fred se't posa al nas.",
-  "l": "Barcelona",
-  "u": "/2026-12-21/",
-  "dt": "21 de desembre de 2026"
+  "q": "Qui bé sopa, bé dorm",
+  "e": "",
+  "l": "",
+  "u": "/2026-12-22/",
+  "dt": "22 de desembre de 2026"
  },
  {
   "d": "2026-12-21",
@@ -97,6 +133,24 @@
   "l": "Puigcerdà",
   "u": "/2026-12-21/",
   "dt": "21 de desembre de 2026"
+ },
+ {
+  "d": "2026-12-21",
+  "t": "nit",
+  "q": "Per Sant Tomàs, el fred al nas",
+  "e": "El 21 de desembre és Sant Tomàs, el dia més curt de l'any: l'hivern comença de debò i el fred se't posa al nas.",
+  "l": "Barcelona",
+  "u": "/2026-12-21/",
+  "dt": "21 de desembre de 2026"
+ },
+ {
+  "d": "2026-12-20",
+  "t": "mati",
+  "q": "L'Advent és el temps del vent",
+  "e": "Les setmanes abans de Nadal solen venir amb vent.",
+  "l": "",
+  "u": "/2026-12-20/",
+  "dt": "20 de desembre de 2026"
  },
  {
   "d": "2026-12-20",
@@ -117,6 +171,15 @@
   "dt": "19 de desembre de 2026"
  },
  {
+  "d": "2026-12-19",
+  "t": "nit",
+  "q": "El foc de l'hivern és mig aliment",
+  "e": "A l'hivern, el foc de casa escalfa tant com el menjar.",
+  "l": "",
+  "u": "/2026-12-19/",
+  "dt": "19 de desembre de 2026"
+ },
+ {
   "d": "2026-12-18",
   "t": "mati",
   "q": "Per la Mare de Déu de l'Esperança el sol s'atança",
@@ -126,19 +189,28 @@
   "dt": "18 de desembre de 2026"
  },
  {
-  "d": "2026-12-17",
+  "d": "2026-12-18",
   "t": "nit",
-  "q": "Lluna blanca, cobrellit i manta",
-  "e": "Quan la lluna es veu blanca i el cel és serè, la nit serà freda: sense núvols, la calor de la terra s'escapa i es nota més el fred. Per això, lluna blanca vol dir manta al llit.",
-  "l": "Barcelona",
-  "u": "/2026-12-17/",
-  "dt": "17 de desembre de 2026"
+  "q": "Nit estrellada, forta gelada",
+  "e": "Quan el cel queda net de nit, la calor se'n va i al matí ho trobes tot glaçat.",
+  "l": "",
+  "u": "/2026-12-18/",
+  "dt": "18 de desembre de 2026"
  },
  {
   "d": "2026-12-17",
   "t": "mati",
   "q": "Per Nadal, un pas de pardal",
   "e": "A mesura que s'acosta el Nadal, els dies s'allarguen una mica més cada dia. El sol torna a guanyar terreny, poc a poc, com un pas de pardal.",
+  "l": "Barcelona",
+  "u": "/2026-12-17/",
+  "dt": "17 de desembre de 2026"
+ },
+ {
+  "d": "2026-12-17",
+  "t": "nit",
+  "q": "Lluna blanca, cobrellit i manta",
+  "e": "Quan la lluna es veu blanca i el cel és serè, la nit serà freda: sense núvols, la calor de la terra s'escapa i es nota més el fred. Per això, lluna blanca vol dir manta al llit.",
   "l": "Barcelona",
   "u": "/2026-12-17/",
   "dt": "17 de desembre de 2026"
