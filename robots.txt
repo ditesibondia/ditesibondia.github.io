@@ -1,3 +1,4 @@
+# Contingut en català (ca)
 User-agent: *
 Allow: /
 
