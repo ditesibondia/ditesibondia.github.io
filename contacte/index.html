@@ -50,30 +50,25 @@
 </div>
 <script>
 (function () {
-  var REPO = "ditesibondia/ditesibondia.github.io";
+  var ENDPOINT = "https://bustia.xocallaghan-xocrinstinct.workers.dev";
 
-  // Correus d'un sol ús: si el domini és d'aquesta llista, no passa.
+  // Correus d'un sol ús (el servidor en té la mateixa llista i la fa complir).
   var TEMPORALS = [
-    "tmpmail.org", "tmpmail.net", "tmpmail.com", "tempmail.com", "temp-mail.org",
-    "temp-mail.io", "tempmailo.com", "mailinator.com", "mailinator.net", "guerrillamail.com",
-    "guerrillamail.net", "guerrillamail.org", "guerrillamail.biz", "guerrillamail.de",
-    "sharklasers.com", "grr.la", "spam4.me", "10minutemail.com", "10minutemail.net",
-    "10mail.org", "yopmail.com", "yopmail.fr", "yopmail.net", "maildrop.cc",
-    "dispostable.com", "trashmail.com", "trashmail.de", "getnada.com", "nada.email",
-    "throwawaymail.com", "throwaway.email", "fakeinbox.com", "mailnesia.com",
-    "mintemail.com", "mytemp.email", "moakt.com", "emailondeck.com", "burnermail.io",
-    "mailcatch.com", "spamgourmet.com", "tempr.email", "discard.email", "emailfake.com",
-    "generator.email", "inboxkitten.com", "mail.tm", "1secmail.com", "1secmail.net",
-    "1secmail.org", "mohmal.com", "harakirimail.com", "anonaddy.me", "simplelogin.com"
+    "tmpmail.org","tmpmail.net","tmpmail.com","tempmail.com","temp-mail.org","temp-mail.io",
+    "tempmailo.com","mailinator.com","mailinator.net","guerrillamail.com","guerrillamail.net",
+    "guerrillamail.org","guerrillamail.biz","guerrillamail.de","sharklasers.com","grr.la",
+    "spam4.me","10minutemail.com","10minutemail.net","10mail.org","yopmail.com","yopmail.fr",
+    "yopmail.net","maildrop.cc","dispostable.com","trashmail.com","trashmail.de","getnada.com",
+    "nada.email","throwawaymail.com","throwaway.email","fakeinbox.com","mailnesia.com",
+    "mintemail.com","mytemp.email","moakt.com","emailondeck.com","burnermail.io",
+    "mailcatch.com","spamgourmet.com","tempr.email","discard.email","emailfake.com",
+    "generator.email","inboxkitten.com","mail.tm","1secmail.com","1secmail.net","1secmail.org",
+    "mohmal.com","harakirimail.com","anonaddy.me","simplelogin.com"
   ];
 
-  // Frens anti-allau. No miren el correu ni la IP: miren el ritme i el contingut.
+  var ESPERA_ENTRE = 45;
+  var ESPERA_INICIAL = 8;
   var CLAU = "dites-contacte-enviaments";
-  var GALETA = "dites_contacte";
-  var MAX_DIA = 2;              // dos missatges per navegador i dia
-  var MINUTS_DIA = 24 * 60;
-  var ESPERA_ENTRE = 45;        // segons entre missatge i missatge
-  var ESPERA_INICIAL = 8;       // segons des que s'obre la pàgina
 
   var f = document.getElementById("fc");
   if (!f) { return; }
@@ -81,38 +76,6 @@
   var obert = Date.now();
 
   function dir(text) { avis.textContent = text; }
-
-  function llegirGaleta() {
-    try {
-      var parts = (document.cookie || "").split("; ");
-      for (var i = 0; i < parts.length; i++) {
-        if (parts[i].indexOf(GALETA + "=") === 0) {
-          return decodeURIComponent(parts[i].slice(GALETA.length + 1));
-        }
-      }
-    } catch (e) {}
-    return "";
-  }
-  function escriureGaleta(valor) {
-    try {
-      document.cookie = GALETA + "=" + encodeURIComponent(valor) +
-        "; max-age=" + (30 * 24 * 60 * 60) + "; path=/; samesite=lax";
-    } catch (e) {}
-  }
-  function historial() {
-    var cru = "";
-    try { cru = localStorage.getItem(CLAU) || ""; } catch (e) {}
-    if (!cru) { cru = llegirGaleta(); }
-    try {
-      var h = JSON.parse(cru || "[]");
-      return Object.prototype.toString.call(h) === "[object Array]" ? h : [];
-    } catch (e) { return []; }
-  }
-  function desa(h) {
-    var cru = JSON.stringify(h.slice(-20));
-    try { localStorage.setItem(CLAU, cru); } catch (e) {}
-    escriureGaleta(cru);
-  }
   function esTemporal(domini) {
     for (var i = 0; i < TEMPORALS.length; i++) {
       var d = TEMPORALS[i];
@@ -120,11 +83,49 @@
     }
     return false;
   }
-  function petjada(text) {
-    var h = 5381;
-    var net = text.toLowerCase().replace(/\s+/g, " ").trim();
-    for (var i = 0; i < net.length; i++) { h = ((h * 33) ^ net.charCodeAt(i)) >>> 0; }
-    return h.toString(36);
+  function historial() {
+    try {
+      var h = JSON.parse(localStorage.getItem(CLAU) || "[]");
+      return Object.prototype.toString.call(h) === "[object Array]" ? h : [];
+    } catch (e) { return []; }
+  }
+  function desa(h) {
+    try { localStorage.setItem(CLAU, JSON.stringify(h.slice(-20))); } catch (e) {}
+  }
+  function dataHora(d) {
+    try {
+      return d.toLocaleString("ca-ES", { day: "numeric", month: "long", year: "numeric",
+        hour: "2-digit", minute: "2-digit" });
+    } catch (e) { return d.toISOString(); }
+  }
+
+  function mostraRebuda(dades) {
+    var quan = dades.quan ? new Date(dades.quan) : new Date();
+    var bloc = document.createElement("div");
+    bloc.className = "rebut";
+    var t = document.createElement("p");
+    t.className = "rebut-titol";
+    t.textContent = "Suggeriment rebut";
+    var q = document.createElement("p");
+    q.className = "rebut-quan";
+    q.textContent = dataHora(quan);
+    var m = document.createElement("blockquote");
+    m.className = "rebut-text";
+    m.textContent = dades.missatge || "";
+    bloc.appendChild(t);
+    bloc.appendChild(q);
+    bloc.appendChild(m);
+    if (dades.correu) {
+      var c = document.createElement("p");
+      c.className = "rebut-correu";
+      c.textContent = "Et respondrem a " + dades.correu;
+      bloc.appendChild(c);
+    }
+    var p = document.createElement("p");
+    p.className = "ajuda";
+    p.textContent = "Gràcies. El llegirem i et respondrem el més aviat possible.";
+    bloc.appendChild(p);
+    f.parentNode.replaceChild(bloc, f);
   }
 
   f.addEventListener("submit", function (ev) {
@@ -150,39 +151,43 @@
       document.getElementById("fc-correu").focus();
       return;
     }
-
     var h = historial();
-    var marca = petjada(missatge);
-    var recents = [];
     var ultim = 0;
     for (var i = 0; i < h.length; i++) {
-      var t = Number(h[i].t || 0);
-      if (!t) { continue; }
-      if (ara - t < MINUTS_DIA * 60000) { recents.push(t); }
+      var t = Number(h[i] || 0);
       if (t > ultim) { ultim = t; }
-      if (h[i].p && h[i].p === marca) {
-        dir("Aquest mateix missatge ja ens ha arribat. Si vols afegir-hi alguna cosa, escriu-ho.");
-        return;
-      }
     }
     if (ultim && ara - ultim < ESPERA_ENTRE * 1000) {
       dir("Acabes d'enviar un missatge. Espera un moment abans de tornar-ne a enviar un altre.");
       return;
     }
-    if (recents.length >= MAX_DIA) {
-      dir("Has enviat diversos missatges seguits. Els llegirem i et respondrem; si encara cal, torna-ho a provar demà.");
-      return;
-    }
 
-    h.push({ t: ara, p: marca });
-    desa(h);
+    var boto = f.querySelector("button[type=submit]");
+    if (boto) { boto.disabled = true; boto.textContent = "Enviant…"; }
+    dir("");
 
-    var cos = missatge + "\n\n" + (nom ? "— " + nom : "") + (correu ? " (" + correu + ")" : "");
-    var url = "https://github.com/" + REPO + "/issues/new"
-      + "?title=" + encodeURIComponent("Missatge des del web")
-      + "&body=" + encodeURIComponent(cos);
-    dir("S'obre GitHub amb el missatge ja escrit.");
-    window.location.href = url;
+    fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nom: nom, correu: correu, missatge: missatge, web: "" })
+    }).then(function (res) {
+      return res.json().then(function (dades) { return { estat: res.status, dades: dades }; });
+    }).then(function (r) {
+      if (r.dades && r.dades.ok) {
+        h.push(ara); desa(h);
+        mostraRebuda(r.dades);
+        return;
+      }
+      if (boto) { boto.disabled = false; boto.textContent = "Envia el missatge"; }
+      if (r.estat === 429) {
+        dir("Has enviat diversos missatges seguits. Els llegirem i et respondrem; si encara cal, torna-ho a provar demà.");
+      } else {
+        dir("No s'ha pogut enviar. Torna-ho a provar d'aquí una estona.");
+      }
+    }).catch(function () {
+      if (boto) { boto.disabled = false; boto.textContent = "Envia el missatge"; }
+      dir("No s'ha pogut enviar. Comprova la connexió i torna-ho a provar.");
+    });
   });
 })();
 </script>

@@ -434,3 +434,24 @@ footer p { margin: 0 0 .35rem; }
 }
 .form-contacte button:hover { background: var(--accent); }
 .camp-fals { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---------- confirmació d'enviament ---------- */
+.rebut { margin: 1.8rem 0 0; padding: 1.2rem 0 0; border-top: 1px solid var(--rule); }
+.rebut-titol {
+  margin: 0 0 .2rem;
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.rebut-quan { margin: 0 0 1rem; font-size: .86rem; color: var(--ink-2); }
+.rebut-text {
+  margin: 0 0 1rem;
+  padding: .1rem 0 .1rem .9rem;
+  border-left: 2px solid var(--accent);
+  font-size: 1.02rem;
+  white-space: pre-wrap;
+}
+.rebut-correu { margin: 0 0 .6rem; font-family: var(--mono); font-size: .64rem;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
