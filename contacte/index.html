@@ -67,25 +67,51 @@
     "1secmail.org", "mohmal.com", "harakirimail.com", "anonaddy.me", "simplelogin.com"
   ];
 
-  // Frens anti-allau: dos missatges per navegador i dia; el tercer es talla.
+  // Frens anti-allau. No miren el correu ni la IP: miren el ritme i el contingut.
   var CLAU = "dites-contacte-enviaments";
-  var MAX = 2;
-  var FINESTRA = 24 * 60 * 60 * 1000;
+  var GALETA = "dites_contacte";
+  var MAX_DIA = 2;              // dos missatges per navegador i dia
+  var MINUTS_DIA = 24 * 60;
+  var ESPERA_ENTRE = 45;        // segons entre missatge i missatge
+  var ESPERA_INICIAL = 8;       // segons des que s'obre la pàgina
 
   var f = document.getElementById("fc");
   if (!f) { return; }
   var avis = document.getElementById("fc-avis");
+  var obert = Date.now();
 
   function dir(text) { avis.textContent = text; }
 
-  function historial() {
+  function llegirGaleta() {
     try {
-      var h = JSON.parse(localStorage.getItem(CLAU) || "[]");
+      var parts = (document.cookie || "").split("; ");
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i].indexOf(GALETA + "=") === 0) {
+          return decodeURIComponent(parts[i].slice(GALETA.length + 1));
+        }
+      }
+    } catch (e) {}
+    return "";
+  }
+  function escriureGaleta(valor) {
+    try {
+      document.cookie = GALETA + "=" + encodeURIComponent(valor) +
+        "; max-age=" + (30 * 24 * 60 * 60) + "; path=/; samesite=lax";
+    } catch (e) {}
+  }
+  function historial() {
+    var cru = "";
+    try { cru = localStorage.getItem(CLAU) || ""; } catch (e) {}
+    if (!cru) { cru = llegirGaleta(); }
+    try {
+      var h = JSON.parse(cru || "[]");
       return Object.prototype.toString.call(h) === "[object Array]" ? h : [];
     } catch (e) { return []; }
   }
   function desa(h) {
-    try { localStorage.setItem(CLAU, JSON.stringify(h.slice(-MAX))); } catch (e) {}
+    var cru = JSON.stringify(h.slice(-20));
+    try { localStorage.setItem(CLAU, cru); } catch (e) {}
+    escriureGaleta(cru);
   }
   function esTemporal(domini) {
     for (var i = 0; i < TEMPORALS.length; i++) {
@@ -93,6 +119,12 @@
       if (domini === d || domini.slice(-(d.length + 1)) === "." + d) { return true; }
     }
     return false;
+  }
+  function petjada(text) {
+    var h = 5381;
+    var net = text.toLowerCase().replace(/\s+/g, " ").trim();
+    for (var i = 0; i < net.length; i++) { h = ((h * 33) ^ net.charCodeAt(i)) >>> 0; }
+    return h.toString(36);
   }
 
   f.addEventListener("submit", function (ev) {
@@ -102,9 +134,15 @@
     var nom = document.getElementById("fc-nom").value.trim();
     var correu = document.getElementById("fc-correu").value.trim().toLowerCase();
     var missatge = document.getElementById("fc-missatge").value.trim();
+    var ara = Date.now();
+
     if (!missatge) {
       dir("Escriu el missatge abans d'enviar-lo.");
       document.getElementById("fc-missatge").focus();
+      return;
+    }
+    if (ara - obert < ESPERA_INICIAL * 1000) {
+      dir("Espera un moment abans d'enviar el missatge.");
       return;
     }
     if (correu && correu.indexOf("@") > 0 && esTemporal(correu.split("@").pop())) {
@@ -112,14 +150,33 @@
       document.getElementById("fc-correu").focus();
       return;
     }
-    var ara = Date.now();
-    var h = historial().filter(function (t) { return ara - t < FINESTRA; });
-    if (h.length >= MAX) {
+
+    var h = historial();
+    var marca = petjada(missatge);
+    var recents = [];
+    var ultim = 0;
+    for (var i = 0; i < h.length; i++) {
+      var t = Number(h[i].t || 0);
+      if (!t) { continue; }
+      if (ara - t < MINUTS_DIA * 60000) { recents.push(t); }
+      if (t > ultim) { ultim = t; }
+      if (h[i].p && h[i].p === marca) {
+        dir("Aquest mateix missatge ja ens ha arribat. Si vols afegir-hi alguna cosa, escriu-ho.");
+        return;
+      }
+    }
+    if (ultim && ara - ultim < ESPERA_ENTRE * 1000) {
+      dir("Acabes d'enviar un missatge. Espera un moment abans de tornar-ne a enviar un altre.");
+      return;
+    }
+    if (recents.length >= MAX_DIA) {
       dir("Has enviat diversos missatges seguits. Els llegirem i et respondrem; si encara cal, torna-ho a provar demà.");
       return;
     }
-    h.push(ara);
+
+    h.push({ t: ara, p: marca });
     desa(h);
+
     var cos = missatge + "\n\n" + (nom ? "— " + nom : "") + (correu ? " (" + correu + ")" : "");
     var url = "https://github.com/" + REPO + "/issues/new"
       + "?title=" + encodeURIComponent("Missatge des del web")
