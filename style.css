@@ -1,0 +1,376 @@
+/* Les dites — full d'almanac.
+   Tipografia: Fraunces (títols), EB Garamond (text), mono del sistema (etiquetes). */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces-normal-400.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Garamond";
+  src: url("/fonts/eb-garamond-normal-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Garamond";
+  src: url("/fonts/eb-garamond-italic-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f6f1e6;
+  --ink: #17130f;
+  --ink-2: #4a4038;
+  --rule: rgba(23, 19, 15, .22);
+  --accent: #9c3f1e;
+  --night: #2b3a5c;
+  --mono: ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Garamond", Georgia, serif;
+  font-size: 20px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.fulla {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0 1.15rem 3.5rem;
+}
+
+/* ---------- capçalera ---------- */
+.capcalera {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 0 .8rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.masthead {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.22rem;
+  font-weight: 600;
+  letter-spacing: .005em;
+}
+
+.selectors { display: flex; gap: .4rem; }
+
+.sel { position: relative; display: inline-flex; align-items: center; }
+.sel .caret { font-size: .55rem; margin-left: .1rem; color: var(--ink-2); pointer-events: none; }
+
+.selectors select {
+  appearance: none;
+  padding: .3rem .1rem .3rem .35rem;
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.selectors select:hover { border-bottom-color: var(--ink); }
+
+/* ---------- cap del dia ---------- */
+.cap-dia {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: end;
+  gap: .9rem;
+  padding: 1.6rem 0 1.1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.num {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 4.1rem;
+  font-weight: 600;
+  line-height: .78;
+  letter-spacing: -.04em;
+}
+
+.cap-text { display: flex; flex-direction: column; gap: .1rem; padding-bottom: .25rem; }
+
+.setmana {
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.mes {
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* ---------- aclariments ---------- */
+.aclariments {
+  margin: .9rem 0 1rem;
+  padding: .1rem 0 .1rem .9rem;
+  border-left: 2px solid var(--accent);
+  font-size: .93rem;
+  color: var(--ink-2);
+}
+.aclariments dt {
+  font-family: var(--mono);
+  font-size: .62rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .15rem;
+}
+.aclariments dd { margin: 0 0 .55rem; }
+.aclariments dd:last-child { margin-bottom: 0; }
+
+/* ---------- parts ---------- */
+.part { padding: 1.9rem 0 1.2rem; border-bottom: 1px solid var(--rule); }
+
+.etiqueta {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 0 0 .8rem;
+  font-family: var(--mono);
+  font-size: .66rem;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.etiqueta .marca-tipus .ic, .marca-tipus svg { display: inline-block; vertical-align: -1px; }
+.marca-tipus { color: var(--accent); font-size: .9rem; letter-spacing: 0; }
+.part.nit .etiqueta .marca-tipus { color: var(--night); }
+
+.dita {
+  margin: 0 0 .7rem;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.6rem, 5.4vw, 2.05rem);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -.018em;
+  text-wrap: balance;
+}
+
+.explicacio {
+  margin: 0 0 1rem;
+  font-size: 1.16rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.peu-part {
+  margin: 0 0 1.2rem;
+  font-family: var(--mono);
+  font-size: .66rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.peu-part .punt { color: var(--accent); }
+
+figure { margin: 0; }
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ink);
+  background: #e9e1d2;
+}
+
+figcaption {
+  margin-top: .45rem;
+  font-family: var(--mono);
+  font-size: .64rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.buit .explicacio { font-style: italic; color: var(--ink-2); }
+
+/* ---------- navegació de dies ---------- */
+.veins {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .9rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.veins a:hover { color: var(--accent); }
+
+/* ---------- graella del mes ---------- */
+.bloc-mes { padding-top: 1.6rem; }
+
+.titol-mes {
+  margin: 0 0 .9rem;
+  font-family: var(--mono);
+  font-size: .66rem;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.graella {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+
+.graella .capdia {
+  padding: .35rem 0;
+  font-family: var(--mono);
+  font-size: .6rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ink-2);
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.graella .cella {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  font-family: var(--mono);
+  font-size: .78rem;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-2);
+}
+
+.graella .cella.amb { color: var(--paper); background: var(--ink); font-weight: 700; }
+.graella .cella.amb:hover { background: var(--accent); color: var(--paper); }
+.graella .cella.avui { outline: 2px solid var(--accent); outline-offset: -3px; }
+.graella .cella.fora { color: rgba(23, 19, 15, .25); }
+.graella .buit-cella { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+
+.cap-any { display: flex; flex-direction: column; gap: .15rem; margin: 1.6rem 0 1.4rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--rule); }
+.cap-any .setmana { font-family: var(--mono); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--tinta-suau); }
+.cap-any .mes { font-family: var(--display); font-size: 1.6rem; line-height: 1.15; letter-spacing: 0; text-transform: none; color: var(--ink); }
+
+.graella.any .cella { aspect-ratio: 1.45 / 1; font-size: .72rem; }
+.graella.any .capdia { font-size: .55rem; }
+
+@media (min-width: 720px) {
+  .blocs-any { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.2rem; }
+}
+
+/* ---------- cercador ---------- */
+.cerca-form {
+  display: flex;
+  gap: .5rem;
+  margin: 1.4rem 0 .6rem;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: .4rem;
+}
+
+.cerca-form input {
+  flex: 1;
+  min-width: 0;
+  padding: .3rem 0;
+  font-family: var(--mono);
+  font-size: .8rem;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  outline: none;
+}
+
+.cerca-form button {
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.ajuda { font-family: var(--mono); font-size: .68rem; letter-spacing: .08em; color: var(--ink-2); }
+
+.resultat { display: block; padding: .9rem 0; border-bottom: 1px solid var(--rule); }
+.resultat .sub { display: block; font-family: var(--mono); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); margin-bottom: .25rem; }
+.resultat-dita { display: block; font-family: "Fraunces", Georgia, serif; font-size: 1.15rem; }
+.resultat-exp { display: block; font-size: .98rem; color: var(--ink-2); margin-top: .2rem; }
+
+/* ---------- peu ---------- */
+footer {
+  margin-top: 2.6rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--ink);
+  font-family: var(--mono);
+  font-size: .64rem;
+  letter-spacing: .1em;
+  line-height: 1.7;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+footer a { text-decoration: underline; text-underline-offset: 2px; }
+footer p { margin: 0 0 .35rem; }
+
+/* ---------- mode fosc ---------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14110e;
+    --ink: #f2e9db;
+    --ink-2: #a89b8c;
+    --rule: rgba(242, 233, 219, .2);
+    --accent: #e08a5f;
+    --night: #a9bde8;
+  }
+  figure img { border-color: rgba(242, 233, 219, .35); background: #1d1915; }
+  .graella .cella.amb { background: #f2e9db; color: #14110e; }
+  .graella .cella.amb:hover { background: var(--accent); color: #14110e; }
+  .graella .cella.fora { color: rgba(242, 233, 219, .25); }
+}
+
+@media (min-width: 700px) {
+  body { font-size: 21px; }
+  .fulla { padding: 0 2rem 4rem; }
+  .num { font-size: 5rem; }
+  .cap-dia { gap: 1.3rem; padding-top: 2.2rem; }
+}
