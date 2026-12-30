@@ -35,6 +35,10 @@
       <input id="fc-nom" name="nom" type="text" autocomplete="name">
       <label for="fc-correu">El teu correu (si vols que et contestem)</label>
       <input id="fc-correu" name="correu" type="email" autocomplete="email">
+      <div class="camp-fals" aria-hidden="true">
+        <label for="fc-web">No omplis aquest camp</label>
+        <input id="fc-web" name="web" type="text" tabindex="-1" autocomplete="off">
+      </div>
       <label for="fc-missatge">Missatge</label>
       <textarea id="fc-missatge" name="missatge" rows="6" required></textarea>
       <button type="submit">Envia el missatge</button>
@@ -46,24 +50,81 @@
 </div>
 <script>
 (function () {
+  var REPO = "ditesibondia/ditesibondia.github.io";
+
+  // Correus d'un sol ús: si el domini és d'aquesta llista, no passa.
+  var TEMPORALS = [
+    "tmpmail.org", "tmpmail.net", "tmpmail.com", "tempmail.com", "temp-mail.org",
+    "temp-mail.io", "tempmailo.com", "mailinator.com", "mailinator.net", "guerrillamail.com",
+    "guerrillamail.net", "guerrillamail.org", "guerrillamail.biz", "guerrillamail.de",
+    "sharklasers.com", "grr.la", "spam4.me", "10minutemail.com", "10minutemail.net",
+    "10mail.org", "yopmail.com", "yopmail.fr", "yopmail.net", "maildrop.cc",
+    "dispostable.com", "trashmail.com", "trashmail.de", "getnada.com", "nada.email",
+    "throwawaymail.com", "throwaway.email", "fakeinbox.com", "mailnesia.com",
+    "mintemail.com", "mytemp.email", "moakt.com", "emailondeck.com", "burnermail.io",
+    "mailcatch.com", "spamgourmet.com", "tempr.email", "discard.email", "emailfake.com",
+    "generator.email", "inboxkitten.com", "mail.tm", "1secmail.com", "1secmail.net",
+    "1secmail.org", "mohmal.com", "harakirimail.com", "anonaddy.me", "simplelogin.com"
+  ];
+
+  // Frens anti-allau: dos missatges per navegador i dia; el tercer es talla.
+  var CLAU = "dites-contacte-enviaments";
+  var MAX = 2;
+  var FINESTRA = 24 * 60 * 60 * 1000;
+
   var f = document.getElementById("fc");
   if (!f) { return; }
+  var avis = document.getElementById("fc-avis");
+
+  function dir(text) { avis.textContent = text; }
+
+  function historial() {
+    try {
+      var h = JSON.parse(localStorage.getItem(CLAU) || "[]");
+      return Object.prototype.toString.call(h) === "[object Array]" ? h : [];
+    } catch (e) { return []; }
+  }
+  function desa(h) {
+    try { localStorage.setItem(CLAU, JSON.stringify(h.slice(-MAX))); } catch (e) {}
+  }
+  function esTemporal(domini) {
+    for (var i = 0; i < TEMPORALS.length; i++) {
+      var d = TEMPORALS[i];
+      if (domini === d || domini.slice(-(d.length + 1)) === "." + d) { return true; }
+    }
+    return false;
+  }
+
   f.addEventListener("submit", function (ev) {
     ev.preventDefault();
+    var trampa = document.getElementById("fc-web");
+    if (trampa && trampa.value) { return; }
     var nom = document.getElementById("fc-nom").value.trim();
-    var correu = document.getElementById("fc-correu").value.trim();
+    var correu = document.getElementById("fc-correu").value.trim().toLowerCase();
     var missatge = document.getElementById("fc-missatge").value.trim();
-    var avis = document.getElementById("fc-avis");
     if (!missatge) {
-      avis.textContent = "Escriu el missatge abans d'enviar-lo.";
+      dir("Escriu el missatge abans d'enviar-lo.");
       document.getElementById("fc-missatge").focus();
       return;
     }
+    if (correu && correu.indexOf("@") > 0 && esTemporal(correu.split("@").pop())) {
+      dir("Aquest correu sembla d'un servei temporal. Fes servir un correu normal, si us plau.");
+      document.getElementById("fc-correu").focus();
+      return;
+    }
+    var ara = Date.now();
+    var h = historial().filter(function (t) { return ara - t < FINESTRA; });
+    if (h.length >= MAX) {
+      dir("Has enviat diversos missatges seguits. Els llegirem i et respondrem; si encara cal, torna-ho a provar demà.");
+      return;
+    }
+    h.push(ara);
+    desa(h);
     var cos = missatge + "\n\n" + (nom ? "— " + nom : "") + (correu ? " (" + correu + ")" : "");
-    var url = "https://github.com/ditesibondia/ditesibondia.github.io/issues/new"
+    var url = "https://github.com/" + REPO + "/issues/new"
       + "?title=" + encodeURIComponent("Missatge des del web")
       + "&body=" + encodeURIComponent(cos);
-    avis.textContent = "S'obre GitHub amb el missatge ja escrit.";
+    dir("S'obre GitHub amb el missatge ja escrit.");
     window.location.href = url;
   });
 })();

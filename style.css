@@ -433,3 +433,4 @@ footer p { margin: 0 0 .35rem; }
   cursor: pointer;
 }
 .form-contacte button:hover { background: var(--accent); }
+.camp-fals { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
