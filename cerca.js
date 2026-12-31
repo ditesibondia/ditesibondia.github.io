@@ -68,17 +68,26 @@
     .then(function (d) {
       data = d || [];
       pinta(inicial);
-      if (input) {
-        input.addEventListener('input', function () { pinta(input.value); });
-        var form = input.closest('form');
-        if (form) {
-          form.addEventListener('submit', function (ev) {
-            ev.preventDefault();
-            var url = '/cercar/?q=' + encodeURIComponent(input.value);
-            history.replaceState(null, '', url);
-            pinta(input.value);
-          });
-        }
+      if (!input) return;
+
+      // El formulari envia pel seu compte (intro o la lupa del teclat): no el frenem.
+      // Mentre s'escriu, els resultats es van actualitzant igualment.
+      input.addEventListener('input', function () { pinta(input.value); });
+
+      // Els exemples omplen el camp i busquen de seguida.
+      document.querySelectorAll('.exemple').forEach(function (b) {
+        b.addEventListener('click', function () {
+          input.value = b.getAttribute('data-q') || b.textContent;
+          history.replaceState(null, '', '/cercar/?q=' + encodeURIComponent(input.value));
+          pinta(input.value);
+          input.focus();
+        });
+      });
+
+      // El cursor sempre al camp: si s'arriba amb una cerca feta, al final del text.
+      input.focus();
+      if (inicial) {
+        try { input.setSelectionRange(inicial.length, inicial.length); } catch (err) {}
       }
     })
     .catch(function () { missatge('El cercador no ha pogut carregar les dades.'); });
