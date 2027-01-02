@@ -1,11 +1,29 @@
 [
  {
+  "d": "2027-01-02",
+  "t": "mati",
+  "q": "El mes de gener és la clau del graner",
+  "e": "El gener és el primer mes de l'any, el que l'estrena. Per això la dita mira el cel aquests dies: un gener de gelades i de sol és el que assegura el gra per a tot l'any, i un gener tou el deixa a mitges.",
+  "l": "Plana de Vic",
+  "u": "/dita/2027-01-02-mati/",
+  "dt": "2 de gener de 2027"
+ },
+ {
   "d": "2027-01-01",
   "t": "mati",
   "q": "Any nou, vida nova",
   "e": "Avui, 1/1/27, primer dia de l'any i calendari per estrenar!\n\nComença una vida nova, plena de bons propòsits. 🤩",
   "l": "Barcelona",
   "u": "/dita/2027-01-01-mati/",
+  "dt": "1 de gener de 2027"
+ },
+ {
+  "d": "2027-01-01",
+  "t": "nit",
+  "q": "Per any nou, un pas de bou",
+  "e": "Sant Silvestre és el 31 de desembre i l'1 de gener és any nou (el primer dia de l'any). Per això la dita mesura el dia que s'allarga: el refranyer en fa una escala d'animals, un pas de puça per Santa Llúcia, un de pardal per Nadal, un de llebre per Sant Esteve i un de bou per any nou, que és el més llarg de tots.",
+  "l": "Lleida",
+  "u": "/dita/2027-01-01-nit/",
   "dt": "1 de gener de 2027"
  },
  {
